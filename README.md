@@ -17,9 +17,11 @@ Website: https://fabricq.weget.cc
 | --- | --- |
 | FabricQ editions | Utilities · Payroll LV · Public · Integrate |
 | OCA community modules | Reviewed, open modules maintained by the Odoo Community Association |
-| Odoo Community core | Unmodified [OCA/OCB](https://github.com/OCA/OCB) (Odoo Community Backports), PostgreSQL, Python |
+| Odoo Community core | Odoo Community **19.0**, unmodified ([odoo/odoo](https://github.com/odoo/odoo), mirrored at [FabricQ-ERP/odoo](https://github.com/FabricQ-ERP/odoo)), PostgreSQL, Python |
 
 FabricQ **does not modify the core**. Everything FabricQ adds is a separate module, so the platform underneath stays the standard Odoo Community core and upgrades stay clean.
+
+**Pinned version: Odoo 19.0.** 19.0 is the newest version with broad OCA module coverage; FabricQ moves to 20.0 when the OCA modules it depends on are migrated.
 
 ## Editions
 
@@ -42,7 +44,7 @@ Tariffs, tax rates, approval routes and limits are stored as versioned rule pack
 | Repository | Purpose |
 | --- | --- |
 | `FabricQ-ERP/fabricq` | This distribution: documentation, build and deployment |
-| `FabricQ-ERP/OCB` | Fork of OCA/OCB, tracked unmodified |
+| `FabricQ-ERP/odoo` | Fork of odoo/odoo, tracked unmodified; FabricQ pins branch 19.0 |
 | `FabricQ-ERP/fabricq-utilities`, `fabricq-payroll-lv`, `fabricq-public`, `fabricq-integrate` | Edition modules |
 
 ## Licence
