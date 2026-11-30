@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FabricQ — Open ERP for utilities and public enterprises</title>
+<meta name="description" content="FabricQ is an open-source ERP distribution for water, heat and energy utilities and public enterprises. Built on the unmodified Odoo Community core. No per-user licences.">
+<meta property="og:title" content="FabricQ — Open ERP for utilities">
+<meta property="og:description" content="One open platform for finance, payroll, customers, assets, procurement and utility billing. No per-user licences, no lock-in.">
+<style>
+:root{
+  --bg:#060b16; --bg2:#0b1324; --panel:#0f1a30; --line:#1d2b48;
+  --ink:#e8eefb; --mute:#93a3c2; --dim:#5d6d8c;
+  --cyan:#3ee6d7; --blue:#4c8dff; --violet:#9a7bff; --amber:#ffb547;
+  --r:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+/* nav */
+nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+nav.solid{background:rgba(6,11,22,.82);backdrop-filter:blur(14px);border-color:var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.02em}
+.logo svg{width:30px;height:30px}
+.logo b{background:linear-gradient(90deg,var(--cyan),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}
+nav ul{display:flex;gap:28px;list-style:none;font-size:14px;color:var(--mute)}
+nav ul a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:999px;font-weight:600;font-size:14px;transition:transform .2s,box-shadow .2s,background .2s}
+.btn.pri{background:linear-gradient(90deg,var(--cyan),var(--blue));color:#04101f;box-shadow:0 8px 30px -8px rgba(62,230,215,.55)}
+.btn.pri:hover{transform:translateY(-2px);box-shadow:0 14px 40px -8px rgba(62,230,215,.7)}
+.btn.ghost{border:1px solid var(--line);color:var(--ink)}
+.btn.ghost:hover{border-color:var(--cyan)}
+/* hero */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden}
+#weave{position:absolute;inset:0;width:100%;height:100%}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 28% 45%,rgba(6,11,22,.55),rgba(6,11,22,.1) 75%),linear-gradient(180deg,transparent 72%,var(--bg));pointer-events:none}
+.hero .wrap{position:relative;z-index:2;padding-top:90px}
+.tag{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;font-size:13px;color:var(--mute);background:rgba(15,26,48,.6);backdrop-filter:blur(6px)}
+.tag i{width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan);animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.35}}
+h1{font-size:clamp(42px,7vw,88px);line-height:1.02;letter-spacing:-.035em;font-weight:850;margin:22px 0 22px;max-width:900px}
+h1 .g{background:linear-gradient(100deg,var(--cyan) 10%,var(--blue) 50%,var(--violet) 90%);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:200% center}}
+.lead{font-size:clamp(17px,2vw,21px);color:var(--mute);max-width:640px}
+.cta{display:flex;gap:14px;margin-top:36px;flex-wrap:wrap}
+.facts{display:flex;gap:34px;margin-top:64px;flex-wrap:wrap}
+.facts div{border-left:2px solid var(--cyan);padding-left:14px}
+.facts b{display:block;font-size:22px;letter-spacing:-.02em}
+.facts span{font-size:13px;color:var(--dim)}
+.scroll{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);z-index:2;width:24px;height:40px;border:2px solid var(--line);border-radius:14px}
+.scroll::after{content:"";position:absolute;left:50%;top:7px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--cyan);animation:wheel 1.8s infinite}
+@keyframes wheel{to{transform:translateY(14px);opacity:0}}
+/* sections */
+section{padding:120px 0;position:relative}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--cyan)}
+h2{font-size:clamp(32px,4.4vw,54px);line-height:1.08;letter-spacing:-.03em;font-weight:800;margin:14px 0 18px;max-width:820px}
+.sub{color:var(--mute);font-size:18px;max-width:680px}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}.d5{transition-delay:.4s}
+/* why */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:56px}
+.card{position:relative;background:linear-gradient(180deg,var(--panel),var(--bg2));border:1px solid var(--line);border-radius:var(--r);padding:30px;overflow:hidden;transition:transform .35s,border-color .35s}
+.card::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:radial-gradient(400px circle at var(--mx,50%) var(--my,0%),rgba(62,230,215,.55),transparent 45%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .35s}
+.card:hover{transform:translateY(-4px)}
+.card:hover::before{opacity:1}
+.ico{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:rgba(62,230,215,.1);color:var(--cyan);margin-bottom:18px}
+.ico svg{width:24px;height:24px}
+.card h3{font-size:19px;letter-spacing:-.01em;margin-bottom:8px}
+.card p{color:var(--mute);font-size:15px}
+/* flow */
+.flowbox{margin-top:56px;background:var(--bg2);border:1px solid var(--line);border-radius:24px;padding:34px;overflow-x:auto}
+.flowbox svg{width:100%;min-width:900px;height:auto;display:block}
+.node rect{fill:var(--panel);stroke:var(--line);stroke-width:1.5;transition:stroke .3s}
+.node text{fill:var(--ink);font-size:14px;font-weight:600;font-family:inherit}
+.node .s{fill:var(--dim);font-size:11.5px;font-weight:500}
+.node:hover rect{stroke:var(--cyan)}
+.lane{fill:var(--mute);font-size:12px;font-weight:700;letter-spacing:.14em;font-family:inherit}
+.wire{fill:none;stroke:var(--line);stroke-width:2}
+.pulse{fill:none;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:10 190;animation:flow 3.2s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-200}}
+/* modules */
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-top:48px}
+.tab{padding:10px 18px;border:1px solid var(--line);border-radius:999px;font-size:14px;font-weight:600;color:var(--mute);background:transparent;cursor:pointer;font-family:inherit;transition:all .25s}
+.tab:hover{color:var(--ink)}
+.tab.on{color:#04101f;background:var(--cyan);border-color:var(--cyan)}
+.panel{display:none;margin-top:28px;animation:fade .5s ease}
+.panel.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}}
+.ph{display:flex;justify-content:space-between;gap:24px;align-items:flex-end;flex-wrap:wrap;margin-bottom:24px}
+.ph h3{font-size:30px;letter-spacing:-.02em}
+.ph p{color:var(--mute);max-width:620px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:5px 12px;border-radius:999px;white-space:nowrap}
+.chip.ok{background:rgba(62,230,215,.12);color:var(--cyan)}
+.chip.dev{background:rgba(255,181,71,.12);color:var(--amber)}
+.mods{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.mod{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;transition:border-color .3s,transform .3s}
+.mod:hover{border-color:rgba(62,230,215,.5);transform:translateY(-3px)}
+.mod h4{font-size:16px;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.mod h4::before{content:"";width:7px;height:7px;border-radius:2px;background:var(--cyan);transform:rotate(45deg)}
+.mod p{color:var(--mute);font-size:14px}
+/* rules */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.code{background:#050912;border:1px solid var(--line);border-radius:18px;padding:24px;font:13.5px/1.75 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#b9c6e2;box-shadow:0 30px 80px -30px rgba(76,141,255,.35);overflow-x:auto}
+.code .k{color:var(--violet)}.code .s{color:var(--cyan)}.code .n{color:var(--amber)}.code .c{color:var(--dim)}
+.dots{display:flex;gap:7px;margin-bottom:16px}.dots i{width:11px;height:11px;border-radius:50%;background:#1f2a44}
+.list{list-style:none;margin-top:26px;display:grid;gap:14px}
+.list li{display:flex;gap:12px;color:var(--mute)}
+.list li b{color:var(--ink)}
+.list li::before{content:"";flex:none;width:20px;height:20px;margin-top:3px;border-radius:6px;background:rgba(62,230,215,.14) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233ee6d7' stroke-width='3'%3E%3Cpath d='M5 12l5 5L19 7'/%3E%3C/svg%3E") center/13px no-repeat}
+/* stack */
+.stack{margin-top:56px;display:grid;gap:12px;max-width:860px}
+.layer{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 26px;border-radius:16px;border:1px solid var(--line);background:var(--panel);transform-origin:left;flex-wrap:wrap}
+.layer b{font-size:17px}
+.layer span{color:var(--mute);font-size:14px}
+.layer.l1{border-color:rgba(62,230,215,.55);background:linear-gradient(90deg,rgba(62,230,215,.13),var(--panel))}
+.layer.l2{border-color:rgba(76,141,255,.45);background:linear-gradient(90deg,rgba(76,141,255,.12),var(--panel))}
+.layer.l3{border-color:rgba(154,123,255,.4);background:linear-gradient(90deg,rgba(154,123,255,.1),var(--panel))}
+.refs{margin-top:46px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.ref{border:1px solid var(--line);border-radius:14px;padding:22px;background:var(--bg2)}
+.ref .k{font-size:12px;color:var(--dim);text-transform:uppercase;letter-spacing:.12em;font-weight:700}
+.ref h4{font-size:17px;margin:6px 0}
+.ref p{color:var(--mute);font-size:14px}
+.ref a{color:var(--cyan);font-size:13px;font-weight:600}
+/* compare */
+table{width:100%;border-collapse:collapse;margin-top:48px;font-size:15px}
+th,td{text-align:left;padding:16px 18px;border-bottom:1px solid var(--line)}
+th{color:var(--dim);font-size:12px;text-transform:uppercase;letter-spacing:.12em}
+td:first-child{color:var(--mute)}
+td.fq{color:var(--ink);font-weight:600;background:rgba(62,230,215,.05)}
+th.fq{color:var(--cyan);background:rgba(62,230,215,.05)}
+/* cta */
+.final{text-align:center;padding:140px 0;overflow:hidden}
+.final h2{margin:14px auto 18px}
+.final .sub{margin:0 auto}
+.final .cta{justify-content:center}
+.orb{position:absolute;width:620px;height:620px;border-radius:50%;filter:blur(90px);opacity:.28;left:50%;top:50%;transform:translate(-50%,-50%);background:conic-gradient(from 0deg,var(--cyan),var(--blue),var(--violet),var(--cyan));animation:spin 18s linear infinite;z-index:-1}
+@keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+footer{border-top:1px solid var(--line);padding:40px 0;color:var(--dim);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+footer p{max-width:720px}
+@media (max-width:900px){
+  nav ul{display:none}
+  .grid3,.mods,.refs{grid-template-columns:1fr}
+  .split{grid-template-columns:1fr}
+  section{padding:84px 0}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<nav id="nav"><div class="wrap">
+  <a class="logo" href="#top" aria-label="FabricQ home">
+    <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+      <defs><linearGradient id="lg" x1="0" y1="0" x2="32" y2="32"><stop stop-color="#3ee6d7"/><stop offset="1" stop-color="#4c8dff"/></linearGradient></defs>
+      <path d="M4 10c6 0 6 6 12 6s6-6 12-6M4 16c6 0 6 6 12 6s6-6 12-6M4 22c6 0 6-12 12-12s6 12 12 12" stroke="url(#lg)" stroke-width="2.6" stroke-linecap="round"/>
+    </svg>
+    <span>Fabric<b>Q</b></span>
+  </a>
+  <ul>
+    <li><a href="#why">Why</a></li>
+    <li><a href="#utilities">Utilities</a></li>
+    <li><a href="#modules">Modules</a></li>
+    <li><a href="#rules">Rules as code</a></li>
+    <li><a href="#foundation">Foundation</a></li>
+  </ul>
+  <a class="btn ghost" href="https://github.com/FabricQ-ERP" target="_blank" rel="noopener">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17 4.4 18 4.7 18 4.7c.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>
+    GitHub
+  </a>
+</div></nav>
+
+<header class="hero" id="top">
+  <canvas id="weave" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <span class="tag reveal"><i></i>Open-source ERP distribution · LGPL-3</span>
+    <h1 class="reveal d1">One open fabric for <span class="g">utilities and public enterprises</span></h1>
+    <p class="lead reveal d2">FabricQ weaves finance, payroll, people, customers, assets, procurement and utility billing into one platform. It is built on the unmodified open-source Odoo Community core, so you never pay per-user licences and you are never locked in.</p>
+    <div class="cta reveal d3">
+      <a class="btn pri" href="#modules">Explore the modules →</a>
+      <a class="btn ghost" href="https://github.com/FabricQ-ERP" target="_blank" rel="noopener">View the source</a>
+    </div>
+    <div class="facts reveal d4">
+      <div><b>0 €</b><span>per-user licence fees</span></div>
+      <div><b>100% open</b><span>source code you can inspect</span></div>
+      <div><b>On-prem or cloud</b><span>your servers, your data</span></div>
+      <div><b>LV · EN</b><span>user interface</span></div>
+    </div>
+  </div>
+  <div class="scroll" aria-hidden="true"></div>
+</header>
+
+<section id="why"><div class="wrap">
+  <div class="eyebrow reveal">Why FabricQ</div>
+  <h2 class="reveal d1">Enterprise ERP without the enterprise lock-in</h2>
+  <p class="sub reveal d2">Utilities run for decades. Their core system should too, without a licence bill that grows with every employee and a vendor that owns the roadmap.</p>
+  <div class="grid3">
+    <div class="card reveal d1"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg></div><h3>No lock-in, ever</h3><p>All code is public under open licences. You can host it yourself, change partners, or take it in-house. The exit door is always open.</p></div>
+    <div class="card reveal d2"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><h3>No per-user licences</h3><p>Give the system to 30 accountants or 800 field workers for the same price. You pay for implementation and support, not for seats.</p></div>
+    <div class="card reveal d3"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div><h3>Standard, not custom</h3><p>Industry processes ship as standard modules for every customer. Upgrades stay simple because nobody's core is forked.</p></div>
+    <div class="card reveal d1"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M9 9h6v6H9z"/></svg></div><h3>Rules as data</h3><p>Tariffs, tax rates, approval routes and limits live in versioned rule packages. A new tariff is a configuration change, not a development project.</p></div>
+    <div class="card reveal d2"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8V4H8"/><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M2 14h2M20 14h2M15 13v2M9 13v2"/></svg></div><h3>Built with AI, verified by people</h3><p>Modules are developed with AI coding agents and covered by automated tests, so changes are faster and cheaper without lowering quality.</p></div>
+    <div class="card reveal d3"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.2 4.2l2.8 2.8M17 17l2.8 2.8M1 12h4M19 12h4M4.2 19.8 7 17M17 7l2.8-2.8"/></svg></div><h3>Connected to the state</h3><p>Ready-made connectors for Latvian state systems and registers: tax reporting, e-address, registers, GIS and more.</p></div>
+  </div>
+</div></section>
+
+<section id="utilities"><div class="wrap">
+  <div class="eyebrow reveal">FabricQ Utilities</div>
+  <h2 class="reveal d1">The whole water utility, from connection to pipe</h2>
+  <p class="sub reveal d2">Customer services and network operations share one data model. A meter reading, a tariff, a burst pipe and a pump station live in the same system, with no interfaces to maintain between them.</p>
+  <div class="flowbox reveal d3">
+    <svg viewBox="0 0 1100 360" role="img" aria-label="FabricQ Utilities process flow: customer services lane and network operations lane">
+      <defs>
+        <linearGradient id="pc" x1="0" x2="1"><stop stop-color="#3ee6d7"/><stop offset="1" stop-color="#4c8dff"/></linearGradient>
+        <linearGradient id="pv" x1="0" x2="1"><stop stop-color="#9a7bff"/><stop offset="1" stop-color="#4c8dff"/></linearGradient>
+      </defs>
+      <text class="lane" x="0" y="22">CUSTOMER SERVICES</text>
+      <text class="lane" x="0" y="212">NETWORK OPERATIONS</text>
+      <!-- wires lane 1 -->
+      <path class="wire" d="M170 85H215M385 85H430M600 85H645M815 85H860"/>
+      <path class="pulse" stroke="url(#pc)" d="M170 85H215M385 85H430M600 85H645M815 85H860"/>
+      <!-- wires lane 2 -->
+      <path class="wire" d="M170 275H215M385 275H430M600 275H645M815 275H860"/>
+      <path class="pulse" stroke="url(#pv)" style="animation-delay:-1.6s" d="M170 275H215M385 275H430M600 275H645M815 275H860"/>
+      <!-- cross link: forecast uses readings; faults touch customers -->
+      <path class="wire" d="M515 120V240" stroke-dasharray="5 6"/>
+      <path class="pulse" stroke="url(#pc)" style="animation-duration:2.4s" d="M515 120V240"/>
+      <g class="node"><rect x="0" y="50" width="170" height="70" rx="14"/><text x="18" y="80">Connections</text><text class="s" x="18" y="100">contracts, objects</text></g>
+      <g class="node"><rect x="215" y="50" width="170" height="70" rx="14"/><text x="233" y="80">Meters</text><text class="s" x="233" y="100">devices, readings</text></g>
+      <g class="node"><rect x="430" y="50" width="170" height="70" rx="14"/><text x="448" y="80">Consumption</text><text class="s" x="448" y="100">validation, forecast</text></g>
+      <g class="node"><rect x="645" y="50" width="170" height="70" rx="14"/><text x="663" y="80">Tariffs &amp; billing</text><text class="s" x="663" y="100">mass invoicing</text></g>
+      <g class="node"><rect x="860" y="50" width="200" height="70" rx="14"/><text x="878" y="80">Payments &amp; debt</text><text class="s" x="878" y="100">reminders, collection</text></g>
+      <g class="node"><rect x="0" y="240" width="170" height="70" rx="14"/><text x="18" y="270">Linear assets</text><text class="s" x="18" y="290">pipes, pumps, plants</text></g>
+      <g class="node"><rect x="215" y="240" width="170" height="70" rx="14"/><text x="233" y="270">Network GIS</text><text class="s" x="233" y="290">map, SCADA events</text></g>
+      <g class="node"><rect x="430" y="240" width="170" height="70" rx="14"/><text x="448" y="270">Faults &amp; outages</text><text class="s" x="448" y="290">calls, incidents</text></g>
+      <g class="node"><rect x="645" y="240" width="170" height="70" rx="14"/><text x="663" y="270">Work orders</text><text class="s" x="663" y="290">crews, LOTO, mobile</text></g>
+      <g class="node"><rect x="860" y="240" width="200" height="70" rx="14"/><text x="878" y="270">Maintenance plans</text><text class="s" x="878" y="290">lifecycle, cost</text></g>
+    </svg>
+  </div>
+</div></section>
+
+<section id="modules"><div class="wrap">
+  <div class="eyebrow reveal">Modules</div>
+  <h2 class="reveal d1">One platform, five editions</h2>
+  <p class="sub reveal d2">Start with the core and add editions as you need them. Every edition is a standard, public module set, the same for every customer.</p>
+  <div class="tabs reveal d3" role="tablist">
+    <button class="tab on" data-p="core" role="tab">FabricQ Core</button>
+    <button class="tab" data-p="util" role="tab">Utilities</button>
+    <button class="tab" data-p="pay" role="tab">Payroll LV</button>
+    <button class="tab" data-p="pub" role="tab">Public</button>
+    <button class="tab" data-p="int" role="tab">Integrate</button>
+  </div>
+
+  <div class="panel on" id="p-core">
+    <div class="ph"><div><h3>FabricQ Core</h3><p>The business backbone: finance, people, customers, assets and projects on the Odoo Community core and proven community (OCA) modules.</p></div><span class="chip ok">● Available</span></div>
+    <div class="mods">
+      <div class="mod"><h4>Finance &amp; accounting</h4><p>General ledger, payables, receivables, bank, VAT, fixed assets, IFRS 16 leases, consolidation.</p></div>
+      <div class="mod"><h4>Management accounting</h4><p>Budgets, cost centres, analytic accounts, scenarios and plan-versus-actual reporting.</p></div>
+      <div class="mod"><h4>Procurement &amp; inventory</h4><p>Requests, approvals, purchase orders, warehouses, stock valuation and barcode operations.</p></div>
+      <div class="mod"><h4>CRM &amp; service desk</h4><p>Customer cards, requests, calls, campaigns, SLA tracking and a self-service portal.</p></div>
+      <div class="mod"><h4>People &amp; HR</h4><p>Employee records, absences, goals, appraisals, training and an employee self-service portal.</p></div>
+      <div class="mod"><h4>Maintenance &amp; fleet</h4><p>Equipment, preventive and corrective maintenance, vehicles, fuel and service history.</p></div>
+      <div class="mod"><h4>Projects</h4><p>Investment projects, work breakdown, timesheets, budgets and handover documentation.</p></div>
+      <div class="mod"><h4>Workflows &amp; documents</h4><p>Approval routes, tasks, e-signature and a document register linked to every record.</p></div>
+      <div class="mod"><h4>Reporting</h4><p>Dashboards, pivot analysis and a clean data feed to your data warehouse.</p></div>
+    </div>
+  </div>
+
+  <div class="panel" id="p-util">
+    <div class="ph"><div><h3>FabricQ Utilities</h3><p>Water, wastewater and heat utility processes as standard modules: no custom code per customer.</p></div><span class="chip dev">● In development · first public release December 2026</span></div>
+    <div class="mods">
+      <div class="mod"><h4>Service contracts &amp; connections</h4><p>Service objects, connection applications, technical conditions and contract lifecycle.</p></div>
+      <div class="mod"><h4>Meters &amp; readings</h4><p>Meter register, installation and verification history, manual, remote and customer readings with validation.</p></div>
+      <div class="mod"><h4>Tariffs &amp; mass billing</h4><p>Water and wastewater tariffs as versioned rules, estimated consumption, mass invoicing and corrections.</p></div>
+      <div class="mod"><h4>Debt management</h4><p>Reminders, payment plans, collection stages and hand-over to debt collectors.</p></div>
+      <div class="mod"><h4>Consumption forecasting</h4><p>Forecasts per customer group, area and season from reading history.</p></div>
+      <div class="mod"><h4>Faults &amp; outages</h4><p>Emergency calls, network faults, planned outages and customer notifications.</p></div>
+      <div class="mod"><h4>Network operations planning</h4><p>Inspection and maintenance plans for pipes, pump stations and treatment plants.</p></div>
+      <div class="mod"><h4>Linear asset lifecycle</h4><p>Pipe sections, pump stations and plant equipment from commissioning to replacement, linked to GIS.</p></div>
+      <div class="mod"><h4>Safety &amp; LOTO</h4><p>Lock-out / tag-out procedures, permits to work and safety checklists on mobile.</p></div>
+    </div>
+  </div>
+
+  <div class="panel" id="p-pay">
+    <div class="ph"><div><h3>FabricQ Payroll LV</h3><p>Latvian payroll and tax reporting built in, kept current with every change in the law.</p></div><span class="chip dev">● In development · first public release December 2026</span></div>
+    <div class="mods">
+      <div class="mod"><h4>Payroll calculation</h4><p>Salaries, bonuses, allowances, sick pay, vacation pay and averages under Latvian law.</p></div>
+      <div class="mod"><h4>Taxes &amp; contributions</h4><p>Personal income tax and social contributions with rates kept as versioned rule packages.</p></div>
+      <div class="mod"><h4>VID EDS reporting</h4><p>Monthly employer reports and annual declarations prepared for the State Revenue Service EDS.</p></div>
+      <div class="mod"><h4>VAT return</h4><p>VAT declaration and annexes generated from accounting, with VAT payer register checks.</p></div>
+      <div class="mod"><h4>Time &amp; schedules</h4><p>Shift schedules, summarised working time and overtime for field crews.</p></div>
+      <div class="mod"><h4>Payslips &amp; portal</h4><p>Payslips and tax documents in the employee self-service portal.</p></div>
+    </div>
+  </div>
+
+  <div class="panel" id="p-pub">
+    <div class="ph"><div><h3>FabricQ Public</h3><p>For publicly owned companies and municipalities that buy under public procurement law.</p></div><span class="chip dev">● In development · first public release December 2026</span></div>
+    <div class="mods">
+      <div class="mod"><h4>Procurement plan</h4><p>Annual procurement plan with CPV codes, estimated values and procedure types.</p></div>
+      <div class="mod"><h4>Threshold control</h4><p>Automatic checks of purchase values against procurement thresholds by period.</p></div>
+      <div class="mod"><h4>Contract register</h4><p>Contracts, amendments, deadlines and spending against each contract.</p></div>
+      <div class="mod"><h4>Investment plan</h4><p>Multi-year investment programmes linked to projects and assets.</p></div>
+      <div class="mod"><h4>Approval chains</h4><p>Board and council approval routes with full audit trail.</p></div>
+      <div class="mod"><h4>Transparency</h4><p>Publishable reports on spending and contracts.</p></div>
+    </div>
+  </div>
+
+  <div class="panel" id="p-int">
+    <div class="ph"><div><h3>FabricQ Integrate</h3><p>An open-source integration layer with ready connectors, so FabricQ fits into what you already run.</p></div><span class="chip dev">● In development · first public release December 2026</span></div>
+    <div class="mods">
+      <div class="mod"><h4>State systems</h4><p>VID EDS, VAT payer register, e-address, Enterprise Register, State Land Service and more.</p></div>
+      <div class="mod"><h4>GIS &amp; SCADA</h4><p>Network maps and operational events linked to assets, faults and work orders.</p></div>
+      <div class="mod"><h4>Identity</h4><p>Active Directory / Entra ID single sign-on and role mapping.</p></div>
+      <div class="mod"><h4>Documents &amp; archive</h4><p>Handover to document management and archive systems.</p></div>
+      <div class="mod"><h4>Data warehouse feed</h4><p>Change-data feed into your data warehouse or lakehouse.</p></div>
+      <div class="mod"><h4>Open APIs</h4><p>REST and event APIs for every business object, documented and versioned.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="rules"><div class="wrap split">
+  <div>
+    <div class="eyebrow reveal">Rules as code</div>
+    <h2 class="reveal d1">A new tariff is a release, not a project</h2>
+    <p class="sub reveal d2">Business rules live outside the program code, in versioned packages. Finance can read them, auditors can trace them, and IT deploys them like any other release.</p>
+    <ul class="list reveal d3">
+      <li><span><b>Versioned.</b> Every tariff and tax rate has a validity date and a full history.</span></li>
+      <li><span><b>Readable.</b> Decision tables that non-programmers can review.</span></li>
+      <li><span><b>Testable.</b> Each rule package ships with its own test cases.</span></li>
+    </ul>
+  </div>
+  <div class="code reveal d2" aria-label="Example rule package">
+    <div class="dots"><i></i><i></i><i></i></div>
+<span class="c"># rules/water-tariff/2027-01.yaml</span>
+<span class="k">package</span>: <span class="s">water-tariff</span>
+<span class="k">valid_from</span>: <span class="n">2027-01-01</span>
+<span class="k">approved_by</span>: <span class="s">regulator-decision-ref</span>
+<span class="k">rates</span>:
+  - <span class="k">service</span>: <span class="s">water_supply</span>
+    <span class="k">unit</span>: <span class="s">m3</span>
+    <span class="k">price_eur</span>: <span class="n">1.0000</span>
+  - <span class="k">service</span>: <span class="s">wastewater</span>
+    <span class="k">unit</span>: <span class="s">m3</span>
+    <span class="k">price_eur</span>: <span class="n">1.0000</span>
+<span class="k">tests</span>:
+  - <span class="k">given</span>: { <span class="k">water_m3</span>: <span class="n">10</span> }
+    <span class="k">expect_total_eur</span>: <span class="n">20.00</span>
+<span class="c"># illustrative values</span>
+  </div>
+</div></section>
+
+<section id="foundation"><div class="wrap">
+  <div class="eyebrow reveal">Foundation</div>
+  <h2 class="reveal d1">Built on a proven open-source core</h2>
+  <p class="sub reveal d2">FabricQ does not modify the Odoo Community core. It adds community and FabricQ modules on top, so the platform underneath stays the one used by companies worldwide and upgrades stay clean.</p>
+  <div class="stack">
+    <div class="layer l1 reveal d1"><b>FabricQ editions</b><span>Utilities · Payroll LV · Public · Integrate</span></div>
+    <div class="layer l2 reveal d2"><b>OCA community modules</b><span>Reviewed, open, maintained by the Odoo Community Association</span></div>
+    <div class="layer l3 reveal d3"><b>Odoo Community core (LGPL-3)</b><span>Unmodified · PostgreSQL · Python</span></div>
+  </div>
+  <div class="refs">
+    <div class="ref reveal d1"><div class="k">Odoo core at a utility</div><h4>Ecopower, Belgium</h4><p>Citizen energy cooperative and electricity supplier with 73,000 members. Replaced SAP with Odoo, live since January 2026.</p><a href="https://www.dynapps.be/en/cases/ecopower" target="_blank" rel="noopener">Case study →</a></div>
+    <div class="ref reveal d2"><div class="k">Odoo core at scale</div><h4>Mersino, USA</h4><p>Pump and dewatering company running accounting, manufacturing and fleet for 450 users on Odoo.</p><a href="https://www.odoo.com/blog/customer-reviews-6/pumping-up-performance-mersinos-odoo-boosted-growth-1396" target="_blank" rel="noopener">Case study →</a></div>
+    <div class="ref reveal d3"><div class="k">Open governance</div><h4>Odoo Community Association</h4><p>Hundreds of open, peer-reviewed modules maintained by a non-profit community.</p><a href="https://odoo-community.org/" target="_blank" rel="noopener">odoo-community.org →</a></div>
+  </div>
+</div></section>
+
+<section id="compare"><div class="wrap">
+  <div class="eyebrow reveal">Compared</div>
+  <h2 class="reveal d1">Where the money goes</h2>
+  <div class="reveal d2" style="overflow-x:auto">
+  <table>
+    <thead><tr><th></th><th class="fq">FabricQ</th><th>Proprietary ERP</th></tr></thead>
+    <tbody>
+      <tr><td>Per-user licences</td><td class="fq">None</td><td>Per named user, every year</td></tr>
+      <tr><td>Source code</td><td class="fq">Public, yours to inspect and change</td><td>Closed</td></tr>
+      <tr><td>Hosting</td><td class="fq">Your servers or any cloud</td><td>Often vendor cloud</td></tr>
+      <tr><td>Changing partner</td><td class="fq">Any partner can take over</td><td>Certified partners only</td></tr>
+      <tr><td>Industry processes</td><td class="fq">Standard public modules</td><td>Add-on licences or custom work</td></tr>
+      <tr><td>Tariff and tax changes</td><td class="fq">Rule package release</td><td>Change request</td></tr>
+    </tbody>
+  </table>
+  </div>
+</div></section>
+
+<section class="final"><div class="wrap" style="position:relative">
+  <div class="orb" aria-hidden="true"></div>
+  <div class="eyebrow reveal">Open from day one</div>
+  <h2 class="reveal d1">Read the code before you sign anything</h2>
+  <p class="sub reveal d2">Every FabricQ module is public. Look at it, run it, test it against your own processes.</p>
+  <div class="cta reveal d3">
+    <a class="btn pri" href="https://github.com/FabricQ-ERP" target="_blank" rel="noopener">github.com/FabricQ-ERP →</a>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <p>FabricQ is an independent open-source ERP distribution. Odoo is a trademark of Odoo S.A. FabricQ is not affiliated with, sponsored or endorsed by Odoo S.A. Customer names above refer to Odoo deployments, not FabricQ deployments.</p>
+  <p>© 2026 FabricQ</p>
+</div></footer>
+
+<script>
+// nav
+const nav=document.getElementById('nav');
+addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>40),{passive:true});
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.14});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+// card glow follows cursor
+document.querySelectorAll('.card').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')}));
+// tabs
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===t));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id==='p-'+t.dataset.p));
+}));
+// woven fabric canvas
+(()=>{
+  const cv=document.getElementById('weave'),cx=cv.getContext('2d');
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let w,h,dpr,t=0,mx=.5,my=.5;
+  const cols=[[62,230,215],[76,141,255],[154,123,255]];
+  function size(){dpr=Math.min(devicePixelRatio||1,2);w=cv.clientWidth;h=cv.clientHeight;cv.width=w*dpr;cv.height=h*dpr;cx.setTransform(dpr,0,0,dpr,0,0)}
+  addEventListener('resize',size);size();
+  addEventListener('pointermove',e=>{mx=e.clientX/w;my=e.clientY/h},{passive:true});
+  function frame(){
+    cx.clearRect(0,0,w,h);
+    const rows=Math.ceil(h/26)+2, colsN=Math.ceil(w/26)+2;
+    cx.lineWidth=1.4;
+    // weft (horizontal threads)
+    for(let i=0;i<rows;i++){
+      const y0=i*26-13, c=cols[i%3], a=.16+.34*Math.max(0,1-Math.abs(i/rows-my)*2.2);
+      cx.strokeStyle=`rgba(${c[0]},${c[1]},${c[2]},${a})`;
+      cx.beginPath();
+      for(let x=0;x<=w+20;x+=20){
+        const y=y0+Math.sin(x*.012+t+i*.6)*7+Math.sin(x*.004-t*.6)*10*(1-Math.abs(x/w-mx));
+        x?cx.lineTo(x,y):cx.moveTo(x,y);
+      }
+      cx.stroke();
+    }
+    // warp (vertical threads)
+    for(let j=0;j<colsN;j+=2){
+      const x0=j*26, c=cols[(j/2)%3|0], a=.08+.22*Math.max(0,1-Math.abs(j/colsN-mx)*2.4);
+      cx.strokeStyle=`rgba(${c[0]},${c[1]},${c[2]},${a})`;
+      cx.beginPath();
+      for(let y=0;y<=h+20;y+=20){
+        const x=x0+Math.cos(y*.012+t*1.1+j*.4)*6;
+        y?cx.lineTo(x,y):cx.moveTo(x,y);
+      }
+      cx.stroke();
+    }
+    // travelling sparks along weft
+    for(let k=0;k<14;k++){
+      const i=(k*7)%rows, y0=i*26-13, px=((t*90+k*173)%(w+200))-100;
+      const py=y0+Math.sin(px*.012+t+i*.6)*7+Math.sin(px*.004-t*.6)*10*(1-Math.abs(px/w-mx));
+      const g=cx.createRadialGradient(px,py,0,px,py,18);
+      g.addColorStop(0,'rgba(62,230,215,.9)');g.addColorStop(1,'rgba(62,230,215,0)');
+      cx.fillStyle=g;cx.beginPath();cx.arc(px,py,18,0,7);cx.fill();
+    }
+    t+=.012;
+    if(!reduce)requestAnimationFrame(frame);
+  }
+  frame();
+})();
+</script>
+</body>
+</html>
