@@ -28,7 +28,7 @@ FabricQ **does not modify the core**. Everything FabricQ adds is a separate modu
 | Edition | Status | Scope |
 | --- | --- | --- |
 | FabricQ Core | Available | Finance and accounting, management accounting, procurement and inventory, CRM and service desk, HR, maintenance and fleet, projects, workflows and documents, reporting |
-| FabricQ Utilities | In development | Service contracts and connections, meters and readings, tariffs and mass billing, debt management, consumption forecasting, faults and outages, network operations planning, linear asset lifecycle, safety and LOTO |
+| FabricQ Utilities | In development (base and Meters & readings working, tested on Odoo 19) | Service contracts and connections, meters and readings, tariffs and mass billing, debt management, consumption forecasting, faults and outages, network operations planning, linear asset lifecycle, safety and LOTO |
 | FabricQ Payroll LV | In development | Latvian payroll, personal income tax and social contributions, VID EDS reports, VAT return and VAT payer register checks, schedules, payslips |
 | FabricQ Public | In development | Procurement plan with CPV codes, threshold control, contract register, investment plan, approval chains |
 | FabricQ Integrate | In development | Connectors to state systems (VID EDS, e-address, registers), GIS and SCADA, Active Directory / Entra ID, document archive, data warehouse feed, open APIs |
