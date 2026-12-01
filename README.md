@@ -1,6 +1,6 @@
 # FabricQ
 
-**Open ERP for utilities and public enterprises.**
+**The open ERP built for AI.** Open-source ERP · Open-core · LGPL-3.
 
 FabricQ is an open-source ERP distribution. It combines finance, payroll, people, customers, assets, procurement and utility billing in one platform, built on the **unmodified Odoo Community core** (LGPL-3) and Odoo Community Association (OCA) modules.
 
@@ -35,9 +35,17 @@ FabricQ **does not modify the core**. Everything FabricQ adds is a separate modu
 
 See [docs/modules.md](docs/modules.md) for module descriptions.
 
-## Rules as code
+## ERP as Code
 
-Tariffs, tax rates, approval routes and limits are stored as versioned rule packages with their own tests, not hard-coded. A new tariff or tax rate is a configuration release.
+Every business rule is versioned, tested and auditable, so people and AI can change it safely.
+
+| Kind of rule | Example | How FabricQ keeps it |
+| --- | --- | --- |
+| Parameters | Water tariff per m³, VAT rate, contribution rate | Dated records with a "valid from" date |
+| Tables | Tax brackets, penalty steps, approval limits | Dated decision tables |
+| Logic | How allowances combine, sick-pay calculation, contribution caps | Formulas in versioned rule sets, one version per legal period |
+
+Rules ship as data in the module repositories, each version with automated tests. FabricQ uses the salary-rule pattern of the Odoo Community payroll modules; there is no separate rules engine.
 
 ## Repositories
 
