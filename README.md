@@ -15,7 +15,7 @@ Website: https://fabricq.weget.cc
 
 | Layer | Contents |
 | --- | --- |
-| FabricQ editions | Utilities · Payroll LV · Public · Integrate |
+| FabricQ editions | Utilities · Payroll LV · Public · Integrate · Education |
 | OCA community modules | Reviewed, open modules maintained by the Odoo Community Association |
 | Odoo Community core | Odoo Community **19.0**, unmodified ([odoo/odoo](https://github.com/odoo/odoo), mirrored at [FabricQ-ERP/odoo](https://github.com/FabricQ-ERP/odoo)), PostgreSQL, Python |
 
@@ -32,6 +32,7 @@ FabricQ **does not modify the core**. Everything FabricQ adds is a separate modu
 | FabricQ Payroll LV | In development | Latvian payroll, personal income tax and social contributions, VID EDS reports, VAT return and VAT payer register checks, schedules, payslips |
 | FabricQ Public | In development | Procurement plan with CPV codes, threshold control, contract register, investment plan, approval chains |
 | FabricQ Integrate | In development | Connectors to state systems (VID EDS, e-address, registers), GIS and SCADA, Active Directory / Entra ID, document archive, data warehouse feed, open APIs |
+| FabricQ Education | In development (base module working, tested on Odoo 19) | Study administration for colleges and universities, built on the OpenEduCat Community modules; vendor usage reporting switched off |
 
 See [docs/modules.md](docs/modules.md) for module descriptions.
 
@@ -53,8 +54,8 @@ Rules ship as data in the module repositories, each version with automated tests
 | --- | --- |
 | `FabricQ-ERP/fabricq` | This distribution: documentation, build and deployment |
 | `FabricQ-ERP/odoo` | Fork of odoo/odoo, tracked unmodified; FabricQ pins branch 19.0 |
-| `FabricQ-ERP/fabricq-utilities`, `fabricq-payroll-lv`, `fabricq-public`, `fabricq-integrate` | Edition modules |
-| `FabricQ-ERP/openeducat_erp` | Fork of [openeducat/openeducat_erp](https://github.com/openeducat/openeducat_erp) (LGPL-3), tracked unmodified on branch 19.0; upstream education modules kept as the base for a possible education edition. Not part of the FabricQ distribution yet |
+| `FabricQ-ERP/fabricq-utilities`, `fabricq-payroll-lv`, `fabricq-public`, `fabricq-integrate`, `fabricq-education` | Edition modules |
+| `FabricQ-ERP/openeducat_erp` | Fork of [openeducat/openeducat_erp](https://github.com/openeducat/openeducat_erp) (LGPL-3), tracked unmodified on branch 19.0; upstream education modules that FabricQ Education builds on |
 
 ## Licence
 
