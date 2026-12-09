@@ -54,9 +54,12 @@ Rules ship as data in the module repositories, each version with automated tests
 | `FabricQ-ERP/fabricq` | This distribution: documentation, build and deployment |
 | `FabricQ-ERP/odoo` | Fork of odoo/odoo, tracked unmodified; FabricQ pins branch 19.0 |
 | `FabricQ-ERP/fabricq-utilities`, `fabricq-payroll-lv`, `fabricq-public`, `fabricq-integrate` | Edition modules |
+| `FabricQ-ERP/openeducat_erp` | Fork of [openeducat/openeducat_erp](https://github.com/openeducat/openeducat_erp) (LGPL-3), tracked unmodified on branch 19.0; upstream education modules kept as the base for a possible education edition. Not part of the FabricQ distribution yet |
 
 ## Licence
 
 FabricQ modules: LGPL-3.0. Odoo Community core: LGPL-3.0.
 
 Odoo is a trademark of Odoo S.A. FabricQ is an independent distribution and is not affiliated with, sponsored or endorsed by Odoo S.A.
+
+OpenEduCat is a product of OpenEduCat Inc. FabricQ is not affiliated with, sponsored or endorsed by OpenEduCat Inc.
