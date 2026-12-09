@@ -81,3 +81,17 @@ Status: In development · first public release December 2026
 | Documents & archive | Handover to document management and archive systems. |
 | Data warehouse feed | Change-data feed into your data warehouse or lakehouse. |
 | Open APIs | REST and event APIs for every business object, documented and versioned. |
+
+## FabricQ Education
+
+Study administration for colleges and universities, built on the OpenEduCat Community modules ([FabricQ-ERP/openeducat_erp](https://github.com/FabricQ-ERP/openeducat_erp), tracked unmodified).
+
+Status: In development · base module tested on Odoo 19
+
+| Module | Description |
+| --- | --- |
+| Education base | Shared base for the education modules. Switches off the usage reporting that the OpenEduCat core sends to its vendor. |
+| OpenEduCat Community | Students, faculty, courses and batches, admissions, exams, timetable, attendance, assignments, fees and library. |
+| Study programmes & ECTS | Planned. Programme and curriculum structure with ECTS credits. |
+| Academic records | Planned. Gradebook, transcripts and progression rules. |
+| Thesis & diplomas | Planned. Thesis process, diplomas and diploma supplements. |

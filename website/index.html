@@ -156,6 +156,9 @@ footer p{max-width:70ch}
   .facts div,.facts div+div{border-left:0;padding-left:0;border-top:1px solid var(--rule)}
   ol.steps{grid-template-columns:1fr}
   td:first-child{white-space:normal}
+  table{font-size:14.5px}
+  th,td{padding-right:10px}
+  td .pill{white-space:normal;border-radius:10px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
@@ -186,7 +189,7 @@ footer p{max-width:70ch}
   <div>
     <p class="kicker">Open-source ERP · Open-core · LGPL-3</p>
     <h1>The open ERP built for AI</h1>
-    <p class="lede">FabricQ is <strong>ERP as Code</strong>: every business rule, from tariffs and tax brackets to approval limits, is versioned, tested and auditable. People and AI can change it safely, and you never pay per-user licences.</p>
+    <p class="lede">FabricQ is <strong>ERP as Code</strong>: every business rule, from tax brackets and fee schedules to approval limits, is versioned, tested and auditable. People and AI can change it safely, and you never pay per-user licences.</p>
     <div class="actions">
       <a class="btn primary" href="https://github.com/FabricQ-ERP" target="_blank" rel="noopener">Read the code</a>
       <a class="btn secondary" href="#erp-as-code">How ERP as Code works</a>
@@ -234,7 +237,7 @@ footer p{max-width:70ch}
     <table>
       <thead><tr><th>Kind of rule</th><th>Example</th><th>How FabricQ keeps it</th></tr></thead>
       <tbody>
-        <tr><td>Parameters</td><td class="ex">Water tariff per m³, VAT rate, contribution rate</td><td>Dated records with a “valid from” date</td></tr>
+        <tr><td>Parameters</td><td class="ex">VAT rate, contribution rate, a tariff or fee per unit</td><td>Dated records with a “valid from” date</td></tr>
         <tr><td>Tables</td><td class="ex">Tax brackets, penalty steps, approval limits by amount</td><td>Dated decision tables</td></tr>
         <tr><td>Logic</td><td class="ex">How allowances combine, sick-pay calculation, contribution caps</td><td>Formulas in versioned rule sets, one version per legal period</td></tr>
       </tbody>
@@ -260,7 +263,7 @@ footer p{max-width:70ch}
   </div>
   <div class="ai">
     <div><h3>Developed with AI agents</h3><p>Modules are written with AI coding agents and ship with automated tests that run on every change. Faster delivery, same quality bar.</p><span class="pill ok">In use</span></div>
-    <div><h3>Rules AI can read and test</h3><p>Because rules are explicit and versioned, an assistant can propose a tariff or tax change and the test suite shows whether it is right before anyone approves it.</p><span class="pill plan">In development</span></div>
+    <div><h3>Rules AI can read and test</h3><p>Because rules are explicit and versioned, an assistant can propose a tax, tariff or fee change and the test suite shows whether it is right before anyone approves it.</p><span class="pill plan">In development</span></div>
     <div><h3>Agent interface</h3><p>A permission-aware interface for AI assistants to look up records and prepare actions, always within the user’s own access rights.</p><span class="pill plan">Planned</span></div>
   </div>
 </div></section>
@@ -286,7 +289,7 @@ footer p{max-width:70ch}
 <section class="block" id="editions"><div class="wrap split">
   <div>
     <h2>One core, editions as you need them</h2>
-    <p class="sec-lede measure">Every edition is a standard public module set, the same for every customer. Industry editions build on the same core.</p>
+    <p class="sec-lede measure">Every edition is a standard public module set, the same for every customer. Industry editions, such as Utilities and Education, build on the same core.</p>
   </div>
   <div>
     <table class="editions">
@@ -298,6 +301,7 @@ footer p{max-width:70ch}
         <tr><td>Integrate</td><td>State registers and e-address, GIS and SCADA, Entra ID sign-on, data warehouse feed, open APIs</td><td><span class="pill plan">In development</span></td></tr>
         <tr class="group-row"><td colspan="3">Industry editions</td></tr>
         <tr><td>Utilities</td><td>Service points, meters and readings, tariffs and mass billing, debt, faults and outages, network assets and maintenance</td><td><span class="pill plan">Meters and readings available</span></td></tr>
+        <tr><td>Education</td><td>Students, courses and batches, admissions, exams, timetable, fees and library on the OpenEduCat Community modules, with vendor usage reporting switched off. Study programmes with ECTS, academic records and diplomas are planned</td><td><span class="pill plan">In development</span></td></tr>
       </tbody>
     </table>
   </div>
@@ -329,8 +333,8 @@ footer p{max-width:70ch}
   </div>
   <div>
     <div class="stack">
-      <div><b>FabricQ editions</b><span>Core rules, Payroll LV, Public, Integrate, Utilities</span></div>
-      <div><b>Odoo Community Association modules</b><span>Open, peer-reviewed, non-profit maintained</span></div>
+      <div><b>FabricQ editions</b><span>Core rules, Payroll LV, Public, Integrate, Utilities, Education</span></div>
+      <div><b>Open community modules</b><span>Odoo Community Association modules, peer-reviewed and non-profit maintained · OpenEduCat Community for Education</span></div>
       <div><b>Odoo Community 19.0</b><span>Official odoo/odoo, unmodified · PostgreSQL · Python</span></div>
     </div>
     <ul class="refs">
@@ -350,7 +354,7 @@ footer p{max-width:70ch}
 </main>
 
 <footer><div class="wrap">
-  <p>FabricQ is an independent open-source ERP distribution. Odoo is a trademark of Odoo S.A. FabricQ is not affiliated with, sponsored or endorsed by Odoo S.A.</p>
+  <p>FabricQ is an independent open-source ERP distribution. Odoo is a trademark of Odoo S.A. FabricQ is not affiliated with, sponsored or endorsed by Odoo S.A. OpenEduCat is a product of OpenEduCat Inc.; FabricQ is not affiliated with it.</p>
   <p>© 2026 FabricQ</p>
 </div></footer>
 
