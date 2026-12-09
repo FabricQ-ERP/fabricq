@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FabricQ Education — study administration on open source</title>
+<meta name="description" content="Student records, admissions, exams, timetables and fees on open source, with university study administration in development.">
+<meta property="og:title" content="FabricQ Education — study administration on open source">
+<meta property="og:description" content="Student records, admissions, exams, timetables and fees on open source, with university study administration in development.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F8F9FB; --white:#FFFFFF; --ink:#14213D; --slate:#556070; --faint:#8791A0;
+  --rule:#DCE1E8; --soft:#EEF1F5; --teal:#0E6B6B; --teal-soft:#E4F0EF; --amber:#9A6A12; --amber-soft:#F6EEDD;
+  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:2px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 32px}
+.measure{max-width:62ch}
+
+/* nav */
+header.top{position:sticky;top:0;z-index:20;background:rgba(248,249,251,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+header.top .wrap{display:flex;align-items:center;gap:40px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;letter-spacing:-.01em;text-decoration:none}
+.brand svg{width:26px;height:26px}
+nav.links{display:flex;gap:28px;font-size:15px;color:var(--slate)}
+nav.links a{text-decoration:none}
+nav.links a:hover{color:var(--ink)}
+.top .gh{margin-left:auto}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;border-radius:6px;font:600 15px/1 var(--sans);text-decoration:none;border:1px solid transparent;transition:background .15s,border-color .15s}
+.btn.primary{background:var(--ink);color:#fff}
+.btn.primary:hover{background:#0B1630}
+.btn.secondary{border-color:var(--rule);background:var(--white);color:var(--ink)}
+.btn.secondary:hover{border-color:var(--slate)}
+.btn svg{width:16px;height:16px}
+
+/* hero */
+.hero{padding:88px 0 72px;border-bottom:1px solid var(--rule)}
+.hero .wrap{display:grid;grid-template-columns:1.02fr 1fr;gap:64px;align-items:center}
+.kicker{font-size:14px;color:var(--slate);margin-bottom:20px}
+h1{font-size:clamp(40px,5.2vw,64px);line-height:1.04;letter-spacing:-.025em;font-weight:700;margin-bottom:24px}
+.lede{font-size:19px;color:var(--slate);max-width:34em;margin-bottom:32px}
+.lede strong{color:var(--ink);font-weight:600}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+
+/* release panel */
+.release{background:var(--white);border:1px solid var(--rule);border-radius:10px;box-shadow:0 1px 0 rgba(20,33,61,.04),0 24px 48px -32px rgba(20,33,61,.35);overflow:hidden;font-size:14px}
+.release .head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--rule)}
+.release .head b{font-weight:600}
+.release .head span{color:var(--faint);font-size:13px}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.pill.ok{background:var(--teal-soft);color:var(--teal)}
+.pill.plan{background:var(--amber-soft);color:var(--amber)}
+.pill.wait{background:var(--soft);color:var(--slate)}
+.diff{font:400 13px/1.75 var(--mono);padding:14px 0;border-bottom:1px solid var(--rule);overflow-x:auto}
+.diff div{padding:0 18px;white-space:pre}
+.diff .f{color:var(--faint)}
+.diff .del{background:#FBEDEC;color:#8E2E27}
+.diff .add{background:#E8F3EE;color:#1F5E3F}
+.tests{list-style:none;padding:10px 18px 14px}
+.tests li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:7px 0;border-bottom:1px dashed var(--rule)}
+.tests li:last-child{border-bottom:0}
+.tests .st{font-weight:600;font-size:13px;color:var(--faint);min-width:58px;text-align:right}
+.tests li.pass .st{color:var(--teal)}
+.release .foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 18px;background:var(--soft);font-size:13px;color:var(--slate)}
+
+/* facts */
+.facts{border-bottom:1px solid var(--rule);background:var(--white)}
+.facts .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.facts div{padding:26px 24px 26px 0}
+.facts div+div{padding-left:24px;border-left:1px solid var(--rule)}
+.facts b{display:block;font-size:17px;font-weight:600}
+.facts span{font-size:14.5px;color:var(--slate)}
+
+/* sections */
+section.block{padding:96px 0;border-bottom:1px solid var(--rule)}
+.split{display:grid;grid-template-columns:5fr 7fr;gap:72px;align-items:start}
+h2{font-size:clamp(28px,3.2vw,38px);line-height:1.15;letter-spacing:-.02em;font-weight:700;margin-bottom:18px}
+h3{font-size:19px;font-weight:600;margin-bottom:6px}
+.sec-lede{color:var(--slate);font-size:18px}
+p+p{margin-top:14px}
+
+table{width:100%;border-collapse:collapse;font-size:15.5px}
+th{text-align:left;font-weight:600;font-size:14px;color:var(--slate);padding:0 16px 12px 0;border-bottom:1px solid var(--ink)}
+td{padding:16px 16px 16px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+td:first-child{font-weight:600;white-space:nowrap}
+td .ex{color:var(--slate)}
+
+/* steps */
+ol.steps{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:48px;counter-reset:s}
+ol.steps li{counter-increment:s;padding:0 28px 0 0;position:relative}
+ol.steps li::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--ink);font-weight:600;font-size:15px;margin-bottom:18px;background:var(--paper);position:relative;z-index:1}
+ol.steps li::after{content:"";position:absolute;top:17px;left:34px;right:0;height:1.5px;background:var(--rule)}
+ol.steps li:last-child::after{display:none}
+ol.steps p{color:var(--slate);font-size:15.5px}
+
+/* ai */
+.ai{display:grid;grid-template-columns:repeat(3,1fr);gap:48px;margin-top:48px}
+.ai > div{border-top:2px solid var(--ink);padding-top:20px}
+.ai p{color:var(--slate);font-size:15.5px;margin-top:4px}
+.ai .pill{margin-top:14px}
+
+/* editions */
+.editions td:nth-child(2){color:var(--slate)}
+.editions td:last-child,.editions th:last-child{text-align:right;white-space:nowrap}
+.editions .group-row td{text-align:left}
+.editions tr.industry td{background:var(--white)}
+.group-row td{padding-top:28px;font-weight:600;font-size:14px;color:var(--slate);border-bottom:1px solid var(--ink)}
+
+/* stack */
+.stack{border:1px solid var(--rule);border-radius:10px;overflow:hidden;background:var(--white)}
+.stack div{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 20px;border-bottom:1px solid var(--rule);flex-wrap:wrap}
+.stack div:last-child{border-bottom:0;background:var(--soft)}
+.stack div:first-child{border-left:4px solid var(--teal)}
+.stack b{font-weight:600}
+.stack span{color:var(--slate);font-size:14.5px}
+.refs{margin-top:28px;font-size:15px}
+.refs li{list-style:none;padding:12px 0;border-bottom:1px solid var(--rule)}
+.refs a{color:var(--teal);font-weight:600;text-decoration:none}
+.refs a:hover{text-decoration:underline}
+.refs span{color:var(--slate)}
+
+/* end */
+.end{padding:96px 0;background:var(--ink);color:#fff}
+.end h2{color:#fff}
+.end p{color:#B7C0CF;max-width:52ch;margin-bottom:28px}
+.end .btn.primary{background:#fff;color:var(--ink)}
+.end .btn.primary:hover{background:#E9EDF3}
+footer{background:var(--ink);color:#8E98AA;font-size:13.5px;border-top:1px solid #2A3654}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;padding-top:28px;padding-bottom:28px;flex-wrap:wrap}
+footer p{max-width:70ch}
+
+@media (max-width:960px){
+  nav.links{display:none}
+  .hero .wrap,.split{grid-template-columns:1fr;gap:48px}
+  .facts .wrap{grid-template-columns:1fr 1fr}
+  .facts div:nth-child(3){border-left:0;padding-left:0}
+  .facts div:nth-child(n+3){border-top:1px solid var(--rule)}
+  ol.steps{grid-template-columns:1fr 1fr;row-gap:36px}
+  ol.steps li::after{display:none}
+  .ai{grid-template-columns:1fr;gap:32px}
+  section.block{padding:72px 0}
+}
+@media (max-width:560px){
+  .wrap{padding:0 20px}
+  .facts .wrap{grid-template-columns:1fr}
+  .facts div,.facts div+div{border-left:0;padding-left:0;border-top:1px solid var(--rule)}
+  ol.steps{grid-template-columns:1fr}
+  td:first-child{white-space:normal}
+  table{font-size:14.5px}
+  th,td{padding-right:10px}
+  td .pill{white-space:normal;border-radius:10px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+td a.ed{color:var(--ink);text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:3px}td a.ed:hover{text-decoration-color:var(--ink)}
+</style>
+<style>
+.crumb{font-size:14px;color:var(--slate);margin-bottom:18px}.crumb a{color:var(--teal);text-decoration:none;font-weight:600}.crumb a:hover{text-decoration:underline}
+.note{margin-top:16px;font-size:15px;color:var(--slate)}
+td a.ed{color:var(--ink);text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:3px}td a.ed:hover{text-decoration-color:var(--ink)}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <a class="brand" href="../" aria-label="FabricQ home">
+    <svg viewBox="0 0 26 26" fill="none" aria-hidden="true"><rect x="1" y="1" width="24" height="24" rx="5" fill="#14213D"/><path d="M7 9h12M7 13h8M7 17h12" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="19" cy="13" r="2" fill="#5FB3AE"/></svg>
+    FabricQ
+  </a>
+  <nav class="links" aria-label="Sections">
+    <a href="#today">Available today</a>
+    <a href="#university">Universities</a>
+    <a href="#data">Your data</a>
+    <a href="../#editions">All editions</a>
+  </nav>
+  <a class="btn secondary gh" href="https://github.com/FabricQ-ERP" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17 4.4 18 4.7 18 4.7c.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>
+    GitHub
+  </a>
+</div></header>
+
+<main id="top">
+<section class="hero"><div class="wrap">
+  <div>
+    <p class="crumb"><a href="../">FabricQ</a> · Industry edition</p>
+    <p class="kicker">FabricQ Education</p>
+    <h1>Study administration on open source</h1>
+    <p class="lede">Student records, admissions, exams, timetables and fees for colleges and schools, on the same platform as your finance and HR. <strong>University study administration</strong> with study programmes, ECTS credits and diplomas is in development.</p>
+    <div class="actions">
+      <a class="btn primary" href="https://github.com/FabricQ-ERP/fabricq-education" target="_blank" rel="noopener">Read the code</a>
+      <a class="btn secondary" href="#today">What works today</a>
+    </div>
+  </div>
+  <div>
+    <div class="stack">
+      <div><b>FabricQ Education</b><span>Study administration, university modules in development</span></div>
+      <div><b>OpenEduCat Community</b><span>Students, admissions, exams, timetable, fees, library</span></div>
+      <div><b>FabricQ Core</b><span>Finance, HR, procurement, documents</span></div>
+      <div><b>Odoo Community 19.0</b><span>Official odoo/odoo, unmodified</span></div>
+    </div>
+  </div>
+</div></section>
+
+<div class="facts"><div class="wrap">
+  <div><b>No per-student licences</b><span>Pay for implementation and support</span></div>
+  <div><b>Source code is public</b><span>Inspect and test before you sign</span></div>
+  <div><b>One platform</b><span>Fees post straight to accounting</span></div>
+  <div><b>Your servers or any cloud</b><span>Student data stays where you decide</span></div>
+</div></div>
+
+<section class="block" id="today"><div class="wrap split">
+  <div>
+    <h2>Available today</h2>
+    <p class="sec-lede measure">The daily administration of a college or school, from application to library card.</p>
+    <p class="measure note">These functions come from the OpenEduCat Community modules (LGPL-3), which FabricQ tracks unmodified and runs on the FabricQ platform.</p>
+  </div>
+  <div>
+    <table>
+      <thead><tr><th>Area</th><th>Scope</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>Students &amp; staff</td><td>Student and faculty records, departments, academic years and terms</td><td><span class="pill ok">Available</span></td></tr>
+        <tr><td>Admissions</td><td>Applications, admission registers and enrolment into courses and batches</td><td><span class="pill ok">Available</span></td></tr>
+        <tr><td>Courses</td><td>Programmes, courses, batches and subjects, with subject registration</td><td><span class="pill ok">Available</span></td></tr>
+        <tr><td>Timetable</td><td>Class sessions per batch, faculty and room</td><td><span class="pill ok">Available</span></td></tr>
+        <tr><td>Attendance</td><td>Attendance registers and sheets per session</td><td><span class="pill ok">Available</span></td></tr>
+        <tr><td>Exams</td><td>Exam sessions, rooms, marksheets and results</td><td><span class="pill ok">Available</span></td></tr>
+        <tr><td>Assignments</td><td>Assignments, submissions and assessment</td><td><span class="pill ok">Available</span></td></tr>
+        <tr><td>Fees</td><td>Fee terms and invoices, paid through standard accounting</td><td><span class="pill ok">Available</span></td></tr>
+        <tr><td>Library</td><td>Books, library cards and lending</td><td><span class="pill ok">Available</span></td></tr>
+        <tr><td>Facilities</td><td>Classrooms, facilities and their allocation</td><td><span class="pill ok">Available</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div></section>
+
+<section class="block" id="university"><div class="wrap split">
+  <div>
+    <h2>For universities</h2>
+    <p class="sec-lede measure">Higher education needs more than a school system: degree structures, credits and diplomas that follow national rules. These modules are being built as standard FabricQ modules.</p>
+  </div>
+  <div>
+    <table>
+      <thead><tr><th>Area</th><th>Scope</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>Study programmes &amp; ECTS</td><td>Programme and curriculum structure with ECTS credits and individual study plans</td><td><span class="pill plan">Planned</span></td></tr>
+        <tr><td>Academic records</td><td>Gradebook, transcripts and progression rules, versioned like every FabricQ rule</td><td><span class="pill plan">Planned</span></td></tr>
+        <tr><td>Thesis</td><td>Topics, supervisors, reviews and defence</td><td><span class="pill plan">Planned</span></td></tr>
+        <tr><td>Diplomas</td><td>Diplomas and diploma supplements, with qualified e-signatures</td><td><span class="pill plan">Planned</span></td></tr>
+        <tr><td>Funding</td><td>Scholarships, state-funded and fee-paying places</td><td><span class="pill plan">Planned</span></td></tr>
+        <tr><td>National registers</td><td>Reporting to state education registers through the Integrate edition</td><td><span class="pill plan">Planned</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div></section>
+
+<section class="block" id="data"><div class="wrap split">
+  <div>
+    <h2>Student data stays yours</h2>
+    <p class="sec-lede measure">Education systems hold personal data about young people. It should not leave the institution without a decision.</p>
+  </div>
+  <div>
+    <table>
+      <thead><tr><th>Control</th><th>What it gives you</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>No usage reporting</td><td>The education base module switches off the usage report the upstream modules send to their vendor</td><td><span class="pill ok">Available</span></td></tr>
+        <tr><td>Your hosting</td><td>On your own servers or any cloud, in the jurisdiction you choose</td><td><span class="pill ok">Available</span></td></tr>
+        <tr><td>Change history</td><td>Who changed key records, when, and from what to what</td><td><span class="pill ok">Available</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div></section>
+
+<section class="end"><div class="wrap">
+  <h2>Read the code before you sign anything</h2>
+  <p>Every FabricQ module is public, with its tests. Try it with your own courses and fee structure.</p>
+  <a class="btn primary" href="https://github.com/FabricQ-ERP/fabricq-education" target="_blank" rel="noopener">Open FabricQ Education on GitHub</a>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <p>FabricQ is an independent open-source ERP distribution. Odoo is a trademark of Odoo S.A. FabricQ is not affiliated with, sponsored or endorsed by Odoo S.A. OpenEduCat is a product of OpenEduCat Inc.; FabricQ is not affiliated with it.</p>
+  <p>© 2026 FabricQ</p>
+</div></footer>
+
+</body>
+</html>
