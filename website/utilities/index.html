@@ -33,6 +33,8 @@ header.top .wrap{display:flex;align-items:center;gap:40px;height:64px}
 nav.links{display:flex;gap:28px;font-size:15px;color:var(--slate)}
 nav.links a{text-decoration:none}
 nav.links a:hover{color:var(--ink)}
+nav.links a{display:flex;align-items:center;height:64px;border-bottom:2px solid transparent;margin-bottom:-1px}
+nav.links a[aria-current=page]{color:var(--ink);font-weight:600;border-bottom-color:var(--ink)}
 .top .gh{margin-left:auto}
 
 /* buttons */
@@ -140,7 +142,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;padding-top:28p
 footer p{max-width:70ch}
 
 @media (max-width:960px){
-  nav.links{display:none}
   .hero .wrap,.split{grid-template-columns:1fr;gap:48px}
   .facts .wrap{grid-template-columns:1fr 1fr}
   .facts div:nth-child(3){border-left:0;padding-left:0}
@@ -156,9 +157,19 @@ footer p{max-width:70ch}
   .facts div,.facts div+div{border-left:0;padding-left:0;border-top:1px solid var(--rule)}
   ol.steps{grid-template-columns:1fr}
   td:first-child{white-space:normal}
+  header.top .wrap{gap:18px}
+  nav.links{gap:16px;font-size:14.5px}
+  .top .gh{display:none}
+  .brand{font-size:17px}
   table{font-size:14.5px}
   th,td{padding-right:10px}
   td .pill{white-space:normal;border-radius:10px}
+}
+@media (max-width:380px){
+  header.top .wrap{gap:12px}
+  nav.links{gap:12px;font-size:14px}
+  .brand{font-size:16px;gap:8px}
+  .brand svg{width:22px;height:22px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 td a.ed{color:var(--ink);text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:3px}td a.ed:hover{text-decoration-color:var(--ink)}
@@ -176,11 +187,10 @@ td a.ed{color:var(--ink);text-decoration:underline;text-decoration-color:var(--r
     <svg viewBox="0 0 26 26" fill="none" aria-hidden="true"><rect x="1" y="1" width="24" height="24" rx="5" fill="#14213D"/><path d="M7 9h12M7 13h8M7 17h12" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="19" cy="13" r="2" fill="#5FB3AE"/></svg>
     FabricQ
   </a>
-  <nav class="links" aria-label="Sections">
-    <a href="#processes">Processes</a>
-    <a href="#tariffs">Tariffs as code</a>
-    <a href="#connect">Connections</a>
-    <a href="../#editions">All editions</a>
+  <nav class="links" aria-label="Main">
+    <a href="/">Platform</a>
+    <a href="/utilities/" aria-current="page">Utilities</a>
+    <a href="/education/">Education</a>
   </nav>
   <a class="btn secondary gh" href="https://github.com/FabricQ-ERP" target="_blank" rel="noopener">
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17 4.4 18 4.7 18 4.7c.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>
