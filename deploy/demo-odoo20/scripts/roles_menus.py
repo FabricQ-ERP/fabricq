@@ -17,7 +17,7 @@ apps = [
     ('calendar.mail_menu_calendar', 'Kalendārs', 6),
     ('project_todo.menu_todo_todos', 'Uzdevumi', 7),
     ('spreadsheet_dashboard.spreadsheet_dashboard_menu_root', 'Pārskati', 8),
-    ('fabricq_utility_base.menu_fabricq_utility_root', 'Patērētāji', 20),
+    ('fabricq_utility_base.menu_fabricq_utility_root', 'Patērētāji', 9),
     ('helpdesk.menu_helpdesk_root', 'Klientu pieteikumi', 21),
     ('maintenance.menu_maintenance_title', 'Apkope', 22),
     ('planning.planning_menu_root', 'Plānošana', 23),
@@ -66,6 +66,11 @@ for xid, icon in ICONS.items():
     else:
         missing.append(xid)
 
+# 1c) FabricQ industry apps: own icon shade (pale cobalt), shown as one block after the personal apps
+m = ref('fabricq_utility_base.menu_fabricq_utility_root')
+if m:
+    m.web_icon = 'fabricq_suite,static/src/img/gauge.svg'
+
 # 2) technical / unused apps: administrators only
 sysg = ref('base.group_system')
 for xid in ('base.menu_management', 'base.menu_tests', 'data_recycle.menu_data_cleaning_root', 'iot.iot_menu_root',
@@ -86,6 +91,12 @@ restrict = {
     'maintenance.menu_maintenance_title': ['maintenance.group_equipment_manager'],
     'hr_appraisal.menu_hr_appraisal_root': ['hr_appraisal.group_hr_appraisal_user'],
     'hr.menu_hr_root': ['hr.group_hr_user'],
+    'fabricq_suite.menu_billing': ['account.group_account_invoice', 'fabricq_utility_base.group_fabricq_utility_user'],
+    'fabricq_suite.menu_payplans': ['account.group_account_invoice'],
+    'fabricq_suite.menu_network': ['maintenance.group_equipment_manager'],
+    'fabricq_suite.menu_contracts': ['account.group_account_invoice', 'purchase.group_purchase_user'],
+    'fabricq_suite.menu_procplan': ['purchase.group_purchase_user'],
+    'fabricq_suite.menu_invest': ['account.group_account_readonly'],
 }
 for xid, gx in restrict.items():
     m = ref(xid)
