@@ -6,11 +6,10 @@ ICP = env['ir.config_parameter'].sudo()
 
 # Company
 company = env.company
-company.write({
-    'name': 'Demo Ūdenssaimniecība SIA',
-    'country_id': env.ref('base.lv').id,
-    'currency_id': env.ref('base.EUR').id,
-})
+vals = {'name': 'Demo Ūdenssaimniecība SIA', 'country_id': env.ref('base.lv').id}
+if company.currency_id != env.ref('base.EUR'):
+    vals['currency_id'] = env.ref('base.EUR').id
+company.write(vals)
 
 # Admin password
 admin = env.ref('base.user_admin')
