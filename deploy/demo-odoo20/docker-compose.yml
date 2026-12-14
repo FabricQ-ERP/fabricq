@@ -38,6 +38,7 @@ services:
       - ./config:/etc/odoo:ro
       - ${ENTERPRISE_DIR}:/mnt/enterprise:ro
       - ${FABRICQ_UTILITIES_DIR}:/mnt/extra-addons/fabricq-utilities:ro
+      - ${FABRICQ_MODULES_DIR}:/mnt/extra-addons/fabricq-modules:ro
       - odoo-data:/var/lib/odoo
     healthcheck:
       test: ["CMD-SHELL", "python3 -c \"import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8069/web/health', timeout=5).status==200 else 1)\""]
