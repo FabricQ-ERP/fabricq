@@ -17,7 +17,7 @@ for u in users.values():
     if u:
         u.action_id = act.id
 today = fields.Date.context_today(U)
-TAG = '[demo]'
+TAG = '\u200b'  # invisible marker so the script stays idempotent without visible tags
 
 def tickets():
     T = env['helpdesk.ticket']
@@ -78,7 +78,12 @@ def emergency():
     MR.create({'name': 'Avārija: maģistrālā vada plīsums, Imanta %s' % TAG, 'maintenance_type': 'corrective', 'priority': '3',
                'schedule_date': fields.Datetime.now()})
 
-for n, f in [('tickets', tickets), ('approvals', approvals), ('activities', activities), ('bill', bill), ('emergency', emergency)]:
+def strip_old_tags():
+    for model, field in [('helpdesk.ticket', 'name'), ('approval.request', 'name'), ('mail.activity', 'summary'), ('maintenance.request', 'name')]:
+        for r in env[model].search([(field, 'like', ' [demo]')]):
+            r[field] = r[field].replace(' [demo]', TAG)
+
+for n, f in [('strip', strip_old_tags), ('tickets', tickets), ('approvals', approvals), ('activities', activities), ('bill', bill), ('emergency', emergency)]:
     step(n, f)
 env.cr.commit()
 print('\n'.join(log))
