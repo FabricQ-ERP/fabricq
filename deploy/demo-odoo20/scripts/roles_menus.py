@@ -57,6 +57,15 @@ for xid, name, seq in apps:
         missing.append(xid); continue
     m.with_context(lang='lv_LV').write({'name': name, 'sequence': seq})
 
+# 1b) one set of line icons (Lucide, ISC) from fabricq_backend_theme
+ICONS = {'mail.menu_root_discuss': 'messages-square', 'calendar.mail_menu_calendar': 'calendar', 'project_todo.menu_todo_todos': 'list-checks', 'spreadsheet_dashboard.spreadsheet_dashboard_menu_root': 'layout-dashboard', 'fabricq_utility_base.menu_fabricq_utility_root': 'gauge', 'helpdesk.menu_helpdesk_root': 'headset', 'maintenance.menu_maintenance_title': 'wrench', 'planning.planning_menu_root': 'calendar-range', 'project.menu_main_pm': 'folder-kanban', 'fleet.menu_root': 'truck', 'stock.menu_stock_root': 'package', 'stock_barcode.stock_barcode_menu': 'scan-barcode', 'quality_control.menu_quality_root': 'badge-check', 'repair.menu_repair_order': 'hammer', 'purchase.menu_purchase_root': 'shopping-cart', 'approvals.approvals_menu_root': 'stamp', 'accountant.menu_accounting': 'book-open', 'account.menu_finance': 'receipt', 'hr_expense.menu_hr_expense_root': 'wallet', 'hr.menu_hr_root': 'users', 'hr_holidays.menu_hr_holidays_root': 'calendar-off', 'hr_attendance.menu_hr_attendance_root': 'clock', 'hr_timesheet.timesheet_menu_root': 'timer', 'hr_payroll.menu_hr_payroll_root': 'banknote', 'hr_appraisal.menu_hr_appraisal_root': 'target', 'hr_recruitment.menu_hr_recruitment_root': 'user-plus', 'mass_mailing.mass_mailing_menu_root': 'mail', 'mass_mailing_sms.mass_mailing_sms_menu_root': 'message-square', 'marketing_automation.marketing_automation_menu': 'workflow', 'voip.menu_voip_root': 'phone', 'appointment.main_menu_appointments': 'calendar-clock', 'documents.menu_root': 'files', 'sign.menu_document': 'signature', 'knowledge.knowledge_menu_root': 'library', 'contacts.menu_contacts': 'contact', 'website.menu_website_configuration': 'globe', 'data_recycle.menu_data_cleaning_root': 'eraser', 'base.menu_management': 'blocks', 'base.menu_administration': 'settings', 'base.menu_tests': 'flask-conical', 'mrp.menu_mrp_root': 'factory', 'mrp_workorder.menu_mrp_workorder_root': 'hard-hat', 'iot.iot_menu_root': 'cpu', 'crm.crm_menu_root': 'handshake', 'sale.sale_menu_root': 'tag', 'sale_subscription.menu_sale_subscription_root': 'repeat', 'sale_renting.rental_menu_root': 'key', 'utm.menu_link_tracker_root': 'link'}
+for xid, icon in ICONS.items():
+    m = ref(xid)
+    if m:
+        m.web_icon = 'fabricq_backend_theme,static/src/img/apps/%s.svg' % icon
+    else:
+        missing.append(xid)
+
 # 2) technical / unused apps: administrators only
 sysg = ref('base.group_system')
 for xid in ('base.menu_management', 'base.menu_tests', 'data_recycle.menu_data_cleaning_root', 'iot.iot_menu_root',
