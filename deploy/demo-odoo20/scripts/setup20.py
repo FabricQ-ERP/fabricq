@@ -28,11 +28,11 @@ if fq_user:
     demo.write({'group_ids': [(4, fq_user.id)]})
 
 # Login page: no database manager, no public signup or reset
-ICP.set_param('auth_signup.invitation_scope', 'b2b')
-ICP.set_param('auth_signup.reset_password', 'False')
+ICP.set_str('auth_signup.invitation_scope', 'b2b')
+ICP.set_str('auth_signup.reset_password', 'False')
 
 # Odoo Enterprise subscription registration
-ICP.set_param('database.enterprise_code', os.environ['ENTERPRISE_CODE'])
+ICP.set_str('database.enterprise_code', os.environ['ENTERPRISE_CODE'])
 env.cr.commit()
 try:
     env['publisher_warranty.contract'].update_notification(cron_mode=False)
@@ -40,7 +40,7 @@ except Exception as e:
     print('REGISTRATION_ERROR', repr(e)[:300])
 env.cr.commit()
 for key in ('database.expiration_date', 'database.expiration_reason', 'database.enterprise_code'):
-    val = ICP.get_param(key)
+    val = ICP.get_str(key)
     if key == 'database.enterprise_code' and val:
         val = val[:3] + '…'
     print('PARAM', key, val)
