@@ -17,7 +17,7 @@ apps = [
     ('calendar.mail_menu_calendar', 'Kalendārs', 6),
     ('project_todo.menu_todo_todos', 'Uzdevumi', 7),
     ('spreadsheet_dashboard.spreadsheet_dashboard_menu_root', 'Pārskati', 8),
-    ('fabricq_utility_base.menu_fabricq_utility_root', 'Patērētāji un skaitītāji', 20),
+    ('fabricq_utility_base.menu_fabricq_utility_root', 'Patērētāji', 20),
     ('helpdesk.menu_helpdesk_root', 'Klientu pieteikumi', 21),
     ('maintenance.menu_maintenance_title', 'Apkope', 22),
     ('planning.planning_menu_root', 'Plānošana', 23),
