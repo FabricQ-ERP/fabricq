@@ -68,20 +68,37 @@ for xid in ('base.menu_management', 'base.menu_tests', 'data_recycle.menu_data_c
     else:
         missing.append(xid)
 
+# 2b) apps shown only to the roles that work in them (self-service apps stay for everyone)
+restrict = {
+    'website.menu_website_configuration': ['website.group_website_designer'],
+    'appointment.main_menu_appointments': ['appointment.group_appointment_manager', 'appointment.group_appointment_user'],
+    'contacts.menu_contacts': ['base.group_partner_manager'],
+    'planning.planning_menu_root': ['planning.group_planning_user'],
+    'maintenance.menu_maintenance_title': ['maintenance.group_equipment_manager'],
+    'hr_appraisal.menu_hr_appraisal_root': ['hr_appraisal.group_hr_appraisal_user'],
+    'hr.menu_hr_root': ['hr.group_hr_user'],
+}
+for xid, gx in restrict.items():
+    m = ref(xid)
+    if m:
+        m.group_ids = [(6, 0, groups(gx))]
+    else:
+        missing.append(xid)
+
 # 3) role-based demo users (all with the same demo password)
 base = ['base.group_user']
 roles = [
     ('vaditajs', 'Vadītājs (demo)', base + ['account.group_account_readonly', 'project.group_project_user', 'helpdesk.group_helpdesk_user',
         'maintenance.group_equipment_manager', 'purchase.group_purchase_user', 'stock.group_stock_user', 'hr.group_hr_user',
         'fleet.fleet_group_user', 'fabricq_utility_base.group_fabricq_utility_user', 'approvals.group_approval_manager',
-        'documents.group_documents_user', 'planning.group_planning_user']),
+        'documents.group_documents_user', 'planning.group_planning_user', 'base.group_partner_manager']),
     ('gramatvede', 'Grāmatvede (demo)', base + ['account.group_account_manager', 'purchase.group_purchase_user',
         'hr_expense.group_hr_expense_manager', 'documents.group_documents_user', 'approvals.group_approval_user']),
     ('apkope', 'Apkopes inženieris (demo)', base + ['maintenance.group_equipment_manager', 'stock.group_stock_user', 'fleet.fleet_group_user',
         'fabricq_utility_base.group_fabricq_utility_user', 'project.group_project_user', 'planning.group_planning_user',
         'quality.group_quality_user', 'stock_barcode.group_barcode_user']),
     ('klienti', 'Klientu apkalpošana (demo)', base + ['helpdesk.group_helpdesk_user', 'fabricq_utility_base.group_fabricq_utility_user',
-        'account.group_account_invoice', 'mass_mailing.group_mass_mailing_user', 'voip.group_voip_officer', 'base.group_partner_manager']),
+        'account.group_account_invoice', 'mass_mailing.group_mass_mailing_user', 'voip.group_voip_officer', 'base.group_partner_manager', 'appointment.group_appointment_user']),
     ('iepirkumi', 'Iepirkumu speciālists (demo)', base + ['purchase.group_purchase_manager', 'stock.group_stock_user',
         'approvals.group_approval_user', 'documents.group_documents_user']),
     ('personals', 'Personāla speciāliste (demo)', base + ['hr.group_hr_manager', 'hr_holidays.group_hr_holidays_manager',
