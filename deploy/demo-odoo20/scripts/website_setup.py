@@ -1,9 +1,9 @@
 # Demo water utility website: name, logo, contacts and top menu (run in odoo shell)
-from odoo.tools.binary import BinaryValue
+from odoo.tools.binary import BinaryBytes
 from odoo.tools.misc import file_path
 W = env['website'].browse(1)
 logo = open(file_path('website_demo_water_utility/static/src/img/logo.png'), 'rb').read()
-W.write({'name': 'Demo Ūdenssaimniecība', 'logo': BinaryValue(logo, 'logo.png')})
+W.write({'name': 'Demo Ūdenssaimniecība', 'logo': BinaryBytes(logo, 'logo.png')})
 W.company_id.write({'phone': '+371 6000 0001', 'email': 'klienti@udens.demo', 'website': 'https://app.fabricq.weget.cc'})
 Menu = env['website.menu']
 top = W.menu_id
