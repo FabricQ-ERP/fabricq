@@ -112,7 +112,7 @@ roles = [
         'maintenance.group_equipment_manager', 'purchase.group_purchase_user', 'stock.group_stock_user', 'hr.group_hr_user',
         'fleet.fleet_group_user', 'fabricq_utility_base.group_fabricq_utility_user', 'approvals.group_approval_manager',
         'documents.group_documents_user', 'planning.group_planning_user', 'base.group_partner_manager',
-        # manager sees every tender area (read/approve), incl. payroll, timesheets, appraisals, recruitment, campaigns, phone, e-sign, appointments
+        # manager sees every business area (read/approve), incl. payroll, timesheets, appraisals, recruitment, campaigns, phone, e-sign, appointments
         'hr_payroll.group_hr_payroll_user', 'hr_timesheet.group_hr_timesheet_approver', 'hr_appraisal.group_hr_appraisal_user',
         'hr_recruitment.group_hr_recruitment_user', 'hr_attendance.group_hr_attendance_officer', 'mass_mailing.group_mass_mailing_user',
         'voip.group_voip_officer', 'appointment.group_appointment_user', 'account.group_account_invoice', 'quality.group_quality_user']),
