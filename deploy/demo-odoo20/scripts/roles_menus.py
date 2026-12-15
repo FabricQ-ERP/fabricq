@@ -151,6 +151,37 @@ if demo and mgr:
     # the demo user edits the public website in the Website editor (needs designer rights)
     demo.write({'group_ids': [(4, env.ref('website.group_website_designer').id)]})
 
+# 5) AI agents (fabricq_mcp): demo + admin manage agents; one customer-service agent with its own user.
+#    The agent user has no password (it works only through an MCP key issued in the agent form).
+if 'fabricq.mcp.agent' in env:
+    mcp_mgr = env.ref('fabricq_mcp.group_fabricq_mcp_manager')
+    (demo | env.ref('base.user_admin')).write({'group_ids': [(4, mcp_mgr.id)]})
+    klienti = Users.search([('login', '=', 'klienti')], limit=1)
+    agent_user = Users.with_context(active_test=False).search([('login', '=', 'agent.klienti')], limit=1)
+    agent_vals = {'name': 'MI aģents: klientu serviss', 'lang': 'lv_LV', 'company_id': company.id,
+                  'company_ids': [(6, 0, [company.id])], 'group_ids': [(6, 0, klienti.group_ids.ids)]}
+    if agent_user:
+        agent_user.write(agent_vals)
+    else:
+        agent_user = Users.create(dict(agent_vals, login='agent.klienti'))
+    scope = env['ir.model'].search([('model', 'in', [
+        'helpdesk.ticket', 'res.partner', 'fabricq.contract', 'fabricq.payment.plan',
+        'fabricq.payment.plan.line', 'account.move'])])
+    hidden = env['ir.model.fields'].search([('model', '=', 'res.partner'), ('name', 'in', ['vat', 'bank_ids'])])
+    Agent = env['fabricq.mcp.agent'].with_context(active_test=False)
+    agent = Agent.search([('user_id', '=', agent_user.id)], limit=1)
+    agent_profile = {
+        'name': 'Klientu servisa aģents', 'user_id': agent_user.id, 'active': True, 'readonly': False,
+        'direct_fault': True, 'model_scope': 'list', 'model_ids': [(6, 0, scope.ids)],
+        'hidden_field_ids': [(6, 0, hidden.ids)],
+        'note': 'Demo aģents: atbild uz klientu jautājumiem, reģistrē bojājumus un sagatavo maksājumu plānu priekšlikumus.',
+    }
+    if agent:
+        agent.write(agent_profile)
+    else:
+        Agent.create(agent_profile)
+    print('MCP agent', agent_user.login, len(scope), 'models')
+
 env.cr.commit()
 print('MISSING', sorted(set(missing)))
 for login, name, gx in roles + [('demo', 'demo', [])]:
