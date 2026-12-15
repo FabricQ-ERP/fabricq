@@ -148,6 +148,8 @@ demo = Users.search([('login', '=', 'demo')], limit=1)
 mgr = Users.search([('login', '=', 'vaditajs')], limit=1)
 if demo and mgr:
     demo.write({'group_ids': [(6, 0, mgr.group_ids.ids)]})
+    # the demo user edits the public website in the Website editor (needs designer rights)
+    demo.write({'group_ids': [(4, env.ref('website.group_website_designer').id)]})
 
 env.cr.commit()
 print('MISSING', sorted(set(missing)))
