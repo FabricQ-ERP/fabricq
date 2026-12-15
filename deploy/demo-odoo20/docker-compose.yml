@@ -4,7 +4,8 @@
 name: fabricq-demo20
 services:
   db:
-    image: postgres:16
+    build: ./db
+    image: fabricq/postgres:16-pgvector
     restart: unless-stopped
     environment:
       POSTGRES_DB: postgres
